@@ -239,14 +239,14 @@ Understand how backends actually work by building without frameworks first.
 ## 📂 Repository Structure
 
 ```
-/phase-0-fundamentals
+/phase_0_fundamentals
   /collections              # HashMap, List implementations
   /concurrency              # Thread-safety examples
   /streams                  # Data transformation exercises
   /exceptions               # Custom exception hierarchies
   /immutability             # Immutable object patterns
   
-/phase-1-backend
+/phase_1_backend
   /raw-http-server          # Weeks 3-4: HttpServer implementation
   /api-design               # Week 5: REST & error handling
   /persistence              # Weeks 6-7: JDBC & transactions
