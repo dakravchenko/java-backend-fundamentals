@@ -9,16 +9,17 @@ Build production-ready Java backend expertise with focus on:
 - Understanding what frameworks abstract away by building from scratch
 - Concurrency and thread-safety
 - Modern backend architecture patterns
+- Testing and observability from the start
 
 ## 📚 Learning Path Overview
 
-**Total Duration:** 12 weeks  
+**Total Duration:** 14 weeks  
 **Approach:** Build deep understanding before using frameworks
 
 ### Phase 0: Core Java Foundations (Weeks 1-2)
 Foundation concepts that directly affect backend behavior and performance.
 
-### Phase 1: Backend Foundations (Weeks 3-12)
+### Phase 1: Backend Foundations (Weeks 3-14)
 Understand how backends actually work by building without frameworks first.
 
 ---
@@ -50,12 +51,17 @@ Understand how backends actually work by building without frameworks first.
   
 - [ ] **JVM Fundamentals**
   - Stack vs Heap memory model
-  - Garbage Collection basics
+  - Garbage Collection basics (high-level)
   - Object lifecycle and memory management
   
 - [ ] **Concurrency Foundations**
   - volatile, synchronized, atomic types
   - Race conditions and thread-safety patterns
+
+- [ ] **Testing Fundamentals**
+  - JUnit 5 basics (assertions, lifecycle)
+  - Testing exceptions
+  - Introduction to Mockito
 
 ### Exit Criteria
 - ✅ Explain HashMap behavior and equals/hashCode importance
@@ -63,10 +69,11 @@ Understand how backends actually work by building without frameworks first.
 - ✅ Design exception handling strategy
 - ✅ Reason about thread-safety in simple code
 - ✅ Explain stack vs heap at high level
+- ✅ Write basic unit tests with JUnit 5
 
 ---
 
-## 🔧 Phase 1 — Backend Foundations (Weeks 3-12)
+## 🔧 Phase 1 — Backend Foundations (Weeks 3-14)
 
 **Status:** ⏳ Not Started
 
@@ -84,37 +91,45 @@ Understand how backends actually work by building without frameworks first.
 - [ ] Implement basic router (path + method matching)
 - [ ] Add thread pool for request handling
 - [ ] JSON parsing (Jackson)
-- [ ] Central request logging
+- [ ] Central request logging with correlation IDs
 - [ ] Basic error responses (500, 404)
+- [ ] Write tests for HTTP handlers
 
 **Exercises:**
 - [ ] Limit thread pool and observe behavior
 - [ ] Simulate slow endpoint
+- [ ] Test error responses
 
 **Outcome:** Understand real request lifecycle
 
 ---
 
-### Week 5: API Design + Error Handling
+### Week 5: REST API Design + Validation
 
 **Theory:**
 - REST principles
 - HTTP methods + idempotency
 - Status codes strategy
 - Error envelope design
-- Correlation IDs
+- Content negotiation
+- API versioning strategies
+- Pagination patterns
 
 **Practice:**
 - [ ] Add requestId per request
 - [ ] Standard error response model
-- [ ] Validation layer (manual)
+- [ ] Validation layer (manual Bean Validation-style)
 - [ ] Global try/catch error handling wrapper
+- [ ] Implement basic pagination
+- [ ] Add API versioning (URI-based)
 
 **Exercises:**
 - [ ] Return different errors (400, 404, 409, 500)
 - [ ] Log with requestId
+- [ ] Test validation logic
+- [ ] Handle invalid content types
 
-**Outcome:** Understand why global exception handlers exist
+**Outcome:** Understand why global exception handlers exist and REST best practices
 
 ---
 
@@ -126,66 +141,136 @@ Understand how backends actually work by building without frameworks first.
 - Transactions & auto-commit
 - Isolation levels (conceptual)
 - Indexes (conceptual)
+- Database migrations concept
 
 **Practice:**
-- [ ] Add Postgres or H2
+- [ ] Setup Postgres with Docker
+- [ ] Create docker-compose.yml
 - [ ] Setup connection pool
 - [ ] Implement repository layer
 - [ ] Manual transaction boundaries
 - [ ] Simulate failure + rollback
+- [ ] Write repository tests with H2 in-memory
 
 **Exercises:**
 - [ ] Intentionally forget rollback and observe bad state
 - [ ] Add index and compare query plan (conceptual)
+- [ ] Test rollback behavior
 
 **Outcome:** Understand what ORM abstracts
 
 ---
 
-### Week 8: Concurrency & Async
+### Week 8: Concurrency Basics
 
 **Theory:**
-- ExecutorService types
+- Thread safety patterns
+- synchronized blocks and methods
+- volatile keyword
+- Atomic types (AtomicInteger, AtomicReference)
+- Race conditions and visibility issues
+- Immutability as concurrency solution
+
+**Practice:**
+- [ ] Create shared mutable state
+- [ ] Demonstrate race condition
+- [ ] Fix with synchronized
+- [ ] Fix with AtomicInteger
+- [ ] Fix with immutability
+- [ ] Thread-safe singleton patterns
+
+**Exercises:**
+- [ ] Create race condition bug
+- [ ] Fix with multiple approaches
+- [ ] Test concurrent behavior (challenging but educational)
+- [ ] Benchmark different approaches
+
+**Outcome:** Understand thread-safety fundamentals
+
+---
+
+### Week 9: Async & Executors
+
+**Theory:**
+- ExecutorService types (fixed, cached, scheduled)
 - Future vs CompletableFuture
-- Race conditions
-- Thread safety
+- Async composition patterns
+- Error handling in async code
+- Thread pools sizing
 
 **Practice:**
 - [ ] Background job executor
 - [ ] Async processing for long tasks
-- [ ] Shared mutable state example
+- [ ] CompletableFuture chaining
+- [ ] Error recovery in async flows
+- [ ] Scheduled tasks
 
 **Exercises:**
-- [ ] Create race condition bug
-- [ ] Fix with synchronization or immutability
+- [ ] Chain multiple async operations
+- [ ] Handle exceptions in CompletableFuture
+- [ ] Implement timeout handling
+- [ ] Test async code
 
-**Outcome:** Build backend concurrency intuition
+**Outcome:** Build backend async/concurrency intuition
 
 ---
 
-### Week 9: Auth & Security Fundamentals
+### Week 10: Authentication
 
 **Theory:**
 - Authentication vs Authorization
-- Password hashing (bcrypt)
+- Password hashing (bcrypt, Argon2)
 - JWT structure & flow
-- CORS basics
+- Session vs Token-based auth
+- Secure password storage
 
 **Practice:**
-- [ ] User table
+- [ ] User table with proper schema
 - [ ] Password hashing on signup
-- [ ] JWT generation
+- [ ] JWT generation and validation
+- [ ] Login endpoint
 - [ ] Auth filter for protected routes
-- [ ] Role-based checks
+- [ ] Token refresh mechanism
 
 **Exercises:**
 - [ ] Try invalid/expired token handling
+- [ ] Test password hashing
+- [ ] Test JWT validation
+- [ ] Handle edge cases (empty passwords, etc.)
+
+**Outcome:** Understand authentication fundamentals
+
+---
+
+### Week 11: Authorization & Security
+
+**Theory:**
+- Role-based access control (RBAC)
+- Permission systems
+- CORS fundamentals
+- CSRF protection
+- Input sanitization
+- SQL injection prevention
+
+**Practice:**
+- [ ] Role-based checks
+- [ ] Permission hierarchy
+- [ ] CORS configuration
+- [ ] Request validation and sanitization
+- [ ] Secure headers
+- [ ] Rate limiting basics
+
+**Exercises:**
+- [ ] Test different role scenarios
+- [ ] Demonstrate SQL injection risk
+- [ ] Implement protection
+- [ ] Test CORS with different origins
 
 **Outcome:** Avoid insecure backend patterns
 
 ---
 
-### Weeks 10-11: Architecture & Patterns
+### Week 12: Architecture & Layering
 
 **Theory:**
 - Layered architecture
@@ -193,73 +278,128 @@ Understand how backends actually work by building without frameworks first.
 - Service vs Repository
 - Manual dependency injection
 - Separation of concerns
+- Single Responsibility Principle
 
 **Practice:**
 - [ ] Refactor to Controller layer
 - [ ] Refactor to Service layer
 - [ ] Refactor to Repository layer
 - [ ] Manual wiring of dependencies
+- [ ] Create proper DTOs
+- [ ] Map between layers
 
 **Exercises:**
 - [ ] Move business logic out of controllers
+- [ ] Test each layer independently
+- [ ] Demonstrate benefits of layering
 
 **Outcome:** Understand why DI frameworks exist
 
 ---
 
-### Week 12: Framework Transition (Quarkus/Spring)
+### Week 13: Observability & Monitoring
+
+**Theory:**
+- Structured logging
+- Log levels and when to use them
+- Metrics (counters, gauges, timers)
+- Health checks
+- Correlation IDs across requests
+- Monitoring best practices
+
+**Practice:**
+- [ ] Implement structured logging (JSON)
+- [ ] Add correlation ID to all logs
+- [ ] Create health check endpoint
+- [ ] Add basic metrics (request count, duration)
+- [ ] Log business events
+- [ ] Error tracking and alerting concepts
+
+**Exercises:**
+- [ ] Trace a request through all logs
+- [ ] Identify slow operations from logs
+- [ ] Test health check scenarios
+
+**Outcome:** Understand production backend observability
+
+---
+
+### Week 14: Framework Transition (Spring Boot/Quarkus)
 
 **Theory:**
 - Request lifecycle in framework
 - Dependency injection container
 - Filters/interceptors
-- Configuration
+- Auto-configuration
+- Framework conventions
+- Configuration management
 
 **Practice:**
-- [ ] Rebuild same app with framework
-- [ ] Compare manual routing vs annotations
-- [ ] Compare manual DI vs container
-- [ ] Compare manual transactions vs declarative
+- [ ] Rebuild same app with Spring Boot or Quarkus
+- [ ] Compare manual routing vs @RestController
+- [ ] Compare manual DI vs @Autowired/@Inject
+- [ ] Compare manual transactions vs @Transactional
+- [ ] Compare manual auth vs Spring Security
+- [ ] Use framework testing tools
 
 **Exercises:**
 - [ ] Trace one request end-to-end
+- [ ] Compare lines of code (manual vs framework)
+- [ ] Understand what framework provides
 
-**Outcome:** Deep understanding of framework abstractions
+**Outcome:** Deep understanding of framework abstractions and trade-offs
 
 ---
 
 ## 🛠️ Tech Stack
 
 - **Language:** Java 17+
-- **Build Tool:** Maven / Gradle
-- **Database:** PostgreSQL / H2
-- **Testing:** JUnit 5
+- **Build Tool:** Maven or Gradle
+- **Database:** PostgreSQL (production), H2 (testing)
+- **Testing:** JUnit 5, Mockito
+- **Container:** Docker & docker-compose
+- **Framework (Week 14):** Spring Boot or Quarkus
 - **IDE:** VS Code with Extension Pack for Java
 
 ## 📂 Repository Structure
 
 ```
-/phase_0_fundamentals
-  /collections              # HashMap, List implementations
-  /concurrency              # Thread-safety examples
-  /streams                  # Data transformation exercises
-  /exceptions               # Custom exception hierarchies
-  /immutability             # Immutable object patterns
+/src
+  /main
+    /java
+      /fundamentals
+        /collections          # HashMap, List implementations
+        /concurrency          # Thread-safety examples
+        /streams              # Data transformation exercises
+        /exceptions           # Custom exception hierarchies
+        /immutability         # Immutable object patterns
+        /testing              # JUnit fundamentals
+      
+      /backend
+        /http                 # Weeks 3-4: Raw HttpServer
+        /rest                 # Week 5: REST API patterns
+        /persistence          # Weeks 6-7: JDBC & transactions
+        /concurrency          # Week 8: Thread safety patterns
+        /async                # Week 9: Async & CompletableFuture
+        /auth                 # Week 10: Authentication
+        /security             # Week 11: Authorization & security
+        /architecture         # Week 12: Layered architecture
+        /observability        # Week 13: Logging & monitoring
+        /framework            # Week 14: Spring/Quarkus rebuild
   
-/phase_1_backend
-  /raw-http-server          # Weeks 3-4: HttpServer implementation
-  /api-design               # Week 5: REST & error handling
-  /persistence              # Weeks 6-7: JDBC & transactions
-  /async                    # Week 8: Concurrency patterns
-  /auth                     # Week 9: Authentication & security
-  /layered-architecture     # Weeks 10-11: Clean architecture
-  /framework-comparison     # Week 12: Spring/Quarkus rebuild
+  /test
+    /java
+      # Mirror structure for tests
+
+/docker
+  docker-compose.yml          # Postgres setup
 ```
 
 ## 📈 Weekly Time Structure
 
 - **3 hours:** Theory/reading
 - **3 hours:** Hands-on coding
+- **1 hour:** Writing tests and notes
 - **Notes:** Keep 'why' questions for deep dives
 
 ## 🚀 Background
@@ -274,6 +414,7 @@ Understand how backends actually work by building without frameworks first.
 - Understand what Spring Boot/Quarkus abstract away
 - Systematic approach to mastering Java backend fundamentals
 - Reference material for production work
+- Learn by breaking things and fixing them
 
 ## 🎯 Final Goal
 
@@ -284,10 +425,19 @@ Move from pattern-copying to real backend engineering understanding.
 - Why transactions matter
 - Why DI exists
 - How requests are processed
+- How to debug production issues
+- When to use different concurrency patterns
+- Security implications of design decisions
 
 ## 📝 Notes
 
 This is a learning repository with practice exercises and experiments. Code here is for educational purposes as I strengthen my Java backend skills by building from scratch before using frameworks.
+
+**Learning Philosophy:**
+- Build it yourself first, then use the framework
+- Break it intentionally to understand edge cases
+- Test everything
+- Document the 'why' not just the 'how'
 
 ---
 
